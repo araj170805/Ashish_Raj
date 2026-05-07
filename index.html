@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ashish Raj — Designer & Developer</title>
+  <meta name="description" content="Ashish Raj — AI Engineer, Full Stack Developer & Startup Builder." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+
+  <div class="loader" id="loader">
+    <div class="loader-rig">
+
+      <div class="loader-mon">
+        <div class="loader-mon-screen">
+          <div class="loader-scanlines"></div>
+          <div class="loader-screen-content">
+            <span class="loader-hello" id="loaderHello">Hello<span class="loader-blink">_</span></span>
+            <span class="loader-sub mono">ashishraj.dev</span>
+          </div>
+        </div>
+        <div class="loader-mon-chin"></div>
+        <div class="loader-mon-neck"></div>
+        <div class="loader-mon-foot"></div>
+      </div>
+
+      <div class="loader-kb">
+        <div class="loader-kb-row">
+          <div class="loader-key loader-key--wide"></div>
+          <div class="loader-key"></div>
+          <div class="loader-key"></div>
+          <div class="loader-key"></div>
+          <div class="loader-key"></div>
+          <div class="loader-key"></div>
+          <div class="loader-key"></div>
+          <div class="loader-key"></div>
+          <div class="loader-key"></div>
+          <div class="loader-key"></div>
+          <div class="loader-key"></div>
+          <div class="loader-key"></div>
+          <div class="loader-key"></div>
+        </div>
+        <div class="loader-kb-row">
+          <div class="loader-key"></div>
+          <div class="loader-key"></div>
+          <div class="loader-key"></div>
+          <div class="loader-key"></div>
+          <div class="loader-key"></div>
+          <div class="loader-key"></div>
+          <div class="loader-key"></div>
+          <div class="loader-key"></div>
+          <div class="loader-key"></div>
+          <div class="loader-key"></div>
+          <div class="loader-key"></div>
+          <div class="loader-key"></div>
+          <div class="loader-key loader-key--wide"></div>
+        </div>
+        <div class="loader-kb-row">
+          <div class="loader-key loader-key--wide2"></div>
+          <div class="loader-key"></div>
+          <div class="loader-key"></div>
+          <div class="loader-key"></div>
+          <div class="loader-key"></div>
+          <div class="loader-key"></div>
+          <div class="loader-key"></div>
+          <div class="loader-key"></div>
+          <div class="loader-key"></div>
+          <div class="loader-key"></div>
+          <div class="loader-key"></div>
+          <div class="loader-key loader-key--wide2"></div>
+        </div>
+        <div class="loader-kb-row">
+          <div class="loader-key loader-key--xl"></div>
+          <div class="loader-key loader-key--space"></div>
+          <div class="loader-key loader-key--xl"></div>
+        </div>
+      </div>
+    </div>
+    <p class="loader-label mono" id="loaderLabel">initializing…</p>
+  </div>
+
+
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <div id="themeCircle"></div>
+
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+
+  <nav class="nav" id="nav">
+    <div class="nav-logo">
+      <span class="nav-logo-serif">A</span><span class="nav-logo-sans">R</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#works" class="nav-link">Works</a></li>
+      <li><a href="#stack" class="nav-link">Stack</a></li>
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="nav-status">
+      <span class="status-dot"></span>
+      <span class="status-text">Open to work</span>
+    </div>
+  </nav>
+
+
+  <section class="hero" id="home" data-section="light">
+    <div class="hero-grid-overlay" aria-hidden="true"></div>
+    <div class="hero-side-text">
+      <p class="side-rotated">Portfolio 2026 — AI &amp; Development</p>
+    </div>
+
+    <div class="hero-main">
+      <div class="hero-eyebrow"><span class="line-reveal">Creative Technologist &amp; Builder</span></div>
+      <h1 class="hero-name">
+        <span class="name-serif line-reveal-mask">Ashish</span>
+        <span class="name-sans  line-reveal-mask">Raj<span class="name-dot">.</span></span>
+      </h1>
+
+
+      <div class="hero-monitor" id="heroMonitor">
+        <div class="monitor-body">
+          <div class="monitor-screen">
+            <div class="monitor-scanline"></div>
+            <span class="monitor-text mono">&gt; building the future_</span>
+          </div>
+        </div>
+        <div class="monitor-neck"></div>
+        <div class="monitor-stand"></div>
+      </div>
+
+      <div class="hero-descriptor"><span class="line-reveal">ML Engineer &nbsp;·&nbsp; Full Stack Web dev &nbsp;·&nbsp;
+          Problem Solver</span></div>
+    </div>
+
+    <div class="hero-bottom">
+      <div class="hero-scroll-cue">
+        <div class="scroll-cue-line"></div>
+        <span>Scroll</span>
+      </div>
+      <div class="hero-cta-group">
+        <a href="#works" class="btn-text-arrow">View Works <span class="arrow">↓</span></a>
+        <a href="resume.pdf" download class="btn-outline-sm">Resume ↗</a>
+      </div>
+      <div class="hero-year mono">2026</div>
+    </div>
+
+    <div class="hero-tagline-right" id="heroTagline">
+      <div class="tagline-quote tagline-active">Building ideas that blend technology,<br />creativity, and impact.</div>
+      <div class="tagline-quote">Engineering digital experiences<br />with logic, design, and vision.</div>
+      <div class="tagline-quote">Creating AI-driven products with<br />purpose, precision, and innovation.</div>
+    </div>
+  </section>
+
+
+  <section class="section works-section" id="works" data-section="dark">
+    <div class="section-grid-overlay"></div>
+    <div class="section-header">
+      <div class="section-num mono">01</div>
+      <div class="section-heading-wrap">
+        <h2 class="section-heading">
+          <span class="heading-bg-text">Works</span>
+          <span class="heading-fg-text">Works</span>
+        </h2>
+        <p class="section-subtext">Selected Projects — 2025 to 2026</p>
+      </div>
+    </div>
+
+    <div class="works-grid">
+      <article class="work-card">
+        <div class="work-card-thumb">
+          <img src="asset/mediclocker.jpeg" alt="MediLocker Project" class="thumb-img" />
+          <div class="work-card-overlay"><span class="overlay-cta">View Project ↗</span></div>
+        </div>
+        <div class="work-card-info">
+          <div class="work-meta"><span class="work-year mono">2026</span><span class="work-type">AI · Full Stack</span>
+          </div>
+          <h3 class="work-title">MediLocker</h3>
+          <p class="work-desc">MediLocker is a digital healthcare platform designed to simplify the complete clinic
+            workflow for
+            patients, doctors, and administrators. The goal is to convert traditional offline healthcare
+            processes into a smart, connected, and efficient system.</p>
+          <div class="work-tags"><span>Python</span><span>FastAPI</span><span>React</span><span>OpenAI</span></div>
+        </div>
+      </article>
+
+      <article class="work-card">
+        <div class="work-card-thumb">
+          <img src="asset/air.jpeg" alt="WardWise AQI Platform" class="thumb-img" />
+          <div class="work-card-overlay"><span class="overlay-cta">View Project ↗</span></div>
+        </div>
+        <div class="work-card-info">
+          <div class="work-meta"><span class="work-year mono">2025</span><span class="work-type">GIS · ML · Civic</span>
+          </div>
+          <h3 class="work-title">WardWise AQI Platform</h3>
+          <p class="work-desc">Ward-level air quality intelligence for Delhi — real-time data, ML predictions &amp;
+            citizen dashboards.</p>
+          <div class="work-tags"><span>React</span><span>FastAPI</span><span>Python</span><span>Scikit-learn</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="work-card">
+        <div class="work-card-thumb">
+          <img src="asset/Dic.png" alt="WardWise AQI Platform" class="thumb-img" />
+          <div class="thumb-visual thumb-3"></div>
+          <div class="work-card-overlay"><span class="overlay-cta">View Project ↗</span></div>
+        </div>
+        <div class="work-card-info">
+          <div class="work-meta"><span class="work-year mono">2025</span><span class="work-type">3D · Web ·
+              Words</span></div>
+          <h3 class="work-title">Dictionary</h3>
+          <p class="work-desc">A modern, user-friendly dictionary application that leverages AI to provide definitions,
+            synonyms, antonyms, and usage examples for words.
+          </p>
+          <div class="work-tags"><span>HTML5</span><span>CSS</span><span>JavaScript</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+
+  <section class="section stack-section" id="stack" data-section="dark">
+    <div class="section-grid-overlay"></div>
+    <div class="section-header">
+      <div class="section-num mono">02</div>
+      <div class="section-heading-wrap">
+        <h2 class="section-heading">
+          <span class="heading-bg-text">Stack</span>
+          <span class="heading-fg-text">Tech Stack</span>
+        </h2>
+        <p class="section-subtext">Tools I build with</p>
+      </div>
+    </div>
+
+    <div class="stack-grid">
+      <div class="stack-card" data-tech="HTML5" data-level="95">
+        <div class="sc-header"><span class="sc-icon">&#60;/&#62;</span><span class="sc-level">95%</span></div>
+        <div class="sc-name">HTML5</div>
+        <div class="sc-cat">Markup</div>
+        <div class="sc-dots"><span class="sc-dot active"></span><span class="sc-dot active"></span><span
+            class="sc-dot active"></span><span class="sc-dot active"></span><span class="sc-dot active"></span></div>
+        <div class="sc-bar">
+          <div class="sc-fill"></div>
+        </div>
+      </div>
+      <div class="stack-card" data-tech="CSS3" data-level="90">
+        <div class="sc-header"><span class="sc-icon">{ }</span><span class="sc-level">90%</span></div>
+        <div class="sc-name">CSS3</div>
+        <div class="sc-cat">Styling</div>
+        <div class="sc-dots"><span class="sc-dot active"></span><span class="sc-dot active"></span><span
+            class="sc-dot active"></span><span class="sc-dot active"></span><span class="sc-dot active"></span></div>
+        <div class="sc-bar">
+          <div class="sc-fill"></div>
+        </div>
+      </div>
+      <div class="stack-card" data-tech="JavaScript" data-level="88">
+        <div class="sc-header"><span class="sc-icon">JS</span><span class="sc-level">88%</span></div>
+        <div class="sc-name">JavaScript</div>
+        <div class="sc-cat">Language</div>
+        <div class="sc-dots"><span class="sc-dot active"></span><span class="sc-dot active"></span><span
+            class="sc-dot active"></span><span class="sc-dot active"></span><span class="sc-dot"></span></div>
+        <div class="sc-bar">
+          <div class="sc-fill"></div>
+        </div>
+      </div>
+      <div class="stack-card" data-tech="React" data-level="85">
+        <div class="sc-header"><span class="sc-icon">⚛</span><span class="sc-level">85%</span></div>
+        <div class="sc-name">React</div>
+        <div class="sc-cat">Frontend</div>
+        <div class="sc-dots"><span class="sc-dot active"></span><span class="sc-dot active"></span><span
+            class="sc-dot active"></span><span class="sc-dot active"></span><span class="sc-dot"></span></div>
+        <div class="sc-bar">
+          <div class="sc-fill"></div>
+        </div>
+      </div>
+      <div class="stack-card" data-tech="Node.js" data-level="82">
+        <div class="sc-header"><span class="sc-icon">⬡</span><span class="sc-level">82%</span></div>
+        <div class="sc-name">Node.js</div>
+        <div class="sc-cat">Backend</div>
+        <div class="sc-dots"><span class="sc-dot active"></span><span class="sc-dot active"></span><span
+            class="sc-dot active"></span><span class="sc-dot active"></span><span class="sc-dot"></span></div>
+        <div class="sc-bar">
+          <div class="sc-fill"></div>
+        </div>
+      </div>
+      <div class="stack-card" data-tech="Express" data-level="80">
+        <div class="sc-header"><span class="sc-icon">Ex</span><span class="sc-level">80%</span></div>
+        <div class="sc-name">Express</div>
+        <div class="sc-cat">Framework</div>
+        <div class="sc-dots"><span class="sc-dot active"></span><span class="sc-dot active"></span><span
+            class="sc-dot active"></span><span class="sc-dot active"></span><span class="sc-dot"></span></div>
+        <div class="sc-bar">
+          <div class="sc-fill"></div>
+        </div>
+      </div>
+      <div class="stack-card" data-tech="FastAPI" data-level="83">
+        <div class="sc-header"><span class="sc-icon">⚡</span><span class="sc-level">83%</span></div>
+        <div class="sc-name">FastAPI</div>
+        <div class="sc-cat">Backend</div>
+        <div class="sc-dots"><span class="sc-dot active"></span><span class="sc-dot active"></span><span
+            class="sc-dot active"></span><span class="sc-dot active"></span><span class="sc-dot"></span></div>
+        <div class="sc-bar">
+          <div class="sc-fill"></div>
+        </div>
+      </div>
+      <div class="stack-card" data-tech="Python" data-level="90">
+        <div class="sc-header"><span class="sc-icon">Py</span><span class="sc-level">90%</span></div>
+        <div class="sc-name">Python</div>
+        <div class="sc-cat">Language</div>
+        <div class="sc-dots"><span class="sc-dot active"></span><span class="sc-dot active"></span><span
+            class="sc-dot active"></span><span class="sc-dot active"></span><span class="sc-dot active"></span></div>
+        <div class="sc-bar">
+          <div class="sc-fill"></div>
+        </div>
+      </div>
+      <div class="stack-card" data-tech="C++" data-level="75">
+        <div class="sc-header"><span class="sc-icon">C++</span><span class="sc-level">75%</span></div>
+        <div class="sc-name">C++</div>
+        <div class="sc-cat">Language</div>
+        <div class="sc-dots"><span class="sc-dot active"></span><span class="sc-dot active"></span><span
+            class="sc-dot active"></span><span class="sc-dot active"></span><span class="sc-dot"></span></div>
+        <div class="sc-bar">
+          <div class="sc-fill"></div>
+        </div>
+      </div>
+      <div class="stack-card" data-tech="MongoDB" data-level="80">
+        <div class="sc-header"><span class="sc-icon">🍃</span><span class="sc-level">80%</span></div>
+        <div class="sc-name">MongoDB</div>
+        <div class="sc-cat">Database</div>
+        <div class="sc-dots"><span class="sc-dot active"></span><span class="sc-dot active"></span><span
+            class="sc-dot active"></span><span class="sc-dot active"></span><span class="sc-dot"></span></div>
+        <div class="sc-bar">
+          <div class="sc-fill"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section about-section" id="about" data-section="light">
+    <div class="section-grid-overlay"></div>
+    <div class="section-header">
+      <div class="section-num mono">03</div>
+      <div class="section-heading-wrap">
+        <h2 class="section-heading">
+          <span class="heading-bg-text">About</span>
+          <span class="heading-fg-text">About</span>
+        </h2>
+      </div>
+    </div>
+    <div class="about-grid">
+      <div class="about-image-col">
+        <div class="about-img-frame">
+          <img src="asset/araj.jpeg" alt="Ashish Raj" class="about-real-img" />
+          <div class="about-img-caption mono">Ashish Raj — 2026</div>
+        </div>
+        <div class="about-skills-mini">
+          <span>AI / ML</span><span>Full Stack</span><span>Startups</span><span>Problem Solving</span><span>Open
+            Source</span>
+        </div>
+      </div>
+      <div class="about-text-col">
+        <p class="about-intro">I'm a <em>creative technologist</em> who builds at the intersection of artificial
+          intelligence, software engineering, and entrepreneurship.</p>
+        <p class="about-body">From training ML models to shipping full-stack web apps, I approach every problem with
+          curiosity and craft. I believe the best technology is invisible — it just works, beautifully.</p>
+        <p class="about-body">Currently exploring the frontiers of generative AI, building tools that empower people,
+          and looking for my next big challenge.</p>
+        <div class="about-vision">
+          <div class="about-vision-label mono">Vision</div>
+          <p>To build AI-powered products that solve real problems at scale, and inspire the next generation of
+            builders.</p>
+        </div>
+        <div class="about-numbers">
+          <div class="about-num-item"><span class="about-num-val" data-target="5">0</span><span>+</span><span
+              class="about-num-label">Projects Shipped</span></div>
+          <div class="about-num-item"><span class="about-num-val" data-target="3">0</span><span>+</span><span
+              class="about-num-label">Years Coding</span></div>
+          <div class="about-num-item"><span class="about-num-val" data-target="8">0</span><span>+</span><span
+              class="about-num-label">Tech Stacks</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section resume-section" id="resume" data-section="light">
+    <div class="resume-inner">
+      <p class="resume-label mono">Want to know more?</p>
+      <h2 class="resume-heading">Download my <em>Resume</em></h2>
+      <a href="resume.pdf" download class="resume-btn" id="resumeBtn">
+        <span class="resume-btn-text">Download PDF</span>
+        <span class="resume-btn-icon">↓</span>
+      </a>
+    </div>
+  </section>
+
+
+  <section class="section contact-section" id="contact" data-section="light">
+    <div class="section-grid-overlay"></div>
+    <div class="section-header">
+      <div class="section-num mono">04</div>
+      <div class="section-heading-wrap">
+        <h2 class="section-heading">
+          <span class="heading-bg-text">Hello</span>
+          <span class="heading-fg-text">Let's Talk</span>
+        </h2>
+        <p class="section-subtext">Always open to new ideas &amp; collaborations.</p>
+      </div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-form-col">
+        <form class="contact-form" id="contactForm" novalidate>
+          <input type="hidden" name="_subject" value="New message from Portfolio — Ashish Raj" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_template" value="table" />
+          <div class="field-group"><input type="text" id="nameField" class="field-input" placeholder=" "
+              required /><label for="nameField" class="field-label">Your Name</label>
+            <div class="field-bar"></div>
+          </div>
+          <div class="field-group"><input type="email" id="emailField" class="field-input" placeholder=" "
+              required /><label for="emailField" class="field-label">Email Address</label>
+            <div class="field-bar"></div>
+          </div>
+          <div class="field-group"><textarea id="msgField" class="field-input field-textarea" placeholder=" " rows="5"
+              required></textarea><label for="msgField" class="field-label">Message</label>
+            <div class="field-bar"></div>
+          </div>
+          <button type="submit" class="form-submit" id="formSubmit"><span class="submit-label">Send Message</span><span
+              class="submit-icon">→</span></button>
+          <div class="form-feedback" id="formFeedback"></div>
+        </form>
+      </div>
+      <div class="contact-info-col">
+        <div class="contact-detail"><span class="contact-detail-label mono">Email</span><a
+            href="mailto:araj170805@gmail.com" class="contact-detail-val">araj170805@gmail.com</a></div>
+        <div class="contact-detail"><span class="contact-detail-label mono">Location</span><span
+            class="contact-detail-val">Rourkela,Odisha, India</span></div>
+        <div class="contact-socials">
+          <a href="https://github.com/araj170805" target="_blank" rel="noopener" class="social-chip">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/ashish1705/" target="_blank" rel="noopener" class="social-chip">LinkedIn
+            ↗</a>
+          <a href="mailto:araj170805@gmail.com" class="social-chip">Email ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <footer class="footer" data-section="light">
+    <div class="footer-left"><span class="footer-logo">AR<span class="name-dot">.</span></span></div>
+    <div class="footer-center mono">Designed &amp; built by Ashish Raj · 2026</div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
