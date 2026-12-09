@@ -34,7 +34,7 @@ generation of builders.
 `,
 
   stats: `
-Projects shipped: 5+
+Projects shipped: 6+
 Years coding: 3+
 Tech stacks worked with: 8+
 `,
@@ -72,12 +72,6 @@ and generative AI tools.
    Tech stack: React, FastAPI, Python, Scikit-learn.
    Ashish's role: creator and developer — built the data pipeline, ML prediction models, and
    the citizen-facing dashboard.
-
-3) Dictionary (2025) — Web app
-   A modern, user-friendly dictionary application that leverages AI to provide definitions,
-   synonyms, antonyms, and usage examples for words.
-   Tech stack: HTML5, CSS, JavaScript.
-   Ashish's role: sole developer.
 `,
 
   experience: `

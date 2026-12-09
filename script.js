@@ -576,8 +576,7 @@ async function renderProjects() {
     // Make static work cards interactive
     const staticLinks = [
       'https://github.com/araj170805',
-      'https://github.com/araj170805/aqi-source-detection-system',
-      'https://github.com/araj170805/dictionary_website'
+      'https://github.com/araj170805/aqi-source-detection-system'
     ];
     grid.querySelectorAll('.work-card').forEach((card, idx) => {
       if (staticLinks[idx] && !card.style.cursor) {

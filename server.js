@@ -145,11 +145,8 @@ function createGroundedQuickAnswer(message) {
   if (/medilocker|medic locker|medi locker/.test(query)) {
     return 'MediLocker (2026) is a digital healthcare platform that simplifies clinic workflows for patients, doctors, and administrators. Ashish created the full-stack product, built its FastAPI backend and React frontend, and integrated AI features.';
   }
-  if (/dictionary/.test(query) && !/what technologies|skills/.test(query)) {
-    return 'The Dictionary project (2025) is an AI-assisted web app that provides definitions, synonyms, antonyms, and usage examples. Ashish built it as the sole developer using HTML5, CSS, and JavaScript.';
-  }
   if (/projects?.*(built|built|made|created|work)|what (has|does).*build|portfolio projects/.test(query)) {
-    return 'Ashish has built 5+ projects, including MediLocker (2026), the WardWise AQI Platform (2025), and the Dictionary app (2025). MediLocker is an AI/full-stack healthcare platform, WardWise is a GIS and ML civic-tech platform, and Dictionary is a JavaScript web app.';
+    return 'Ashish has built 6+ projects. The portfolio highlights MediLocker, an AI/full-stack healthcare platform; WardWise AQI, a GIS and ML civic-tech platform; TraceWatt, a smart-meter anomaly analysis system; CRYONEX, an Antarctic navigation decision-support system; LeoWatch, a space situational awareness console; and CivicFix, an AI-powered civic issue platform.';
   }
   if (/technologies|technical skills|skills|tech stack|languages|frameworks/.test(query)) {
     return 'Ashish works with Python, JavaScript, HTML5, CSS3, React, Node.js, Express, FastAPI, MongoDB, C++, Scikit-learn, and generative AI tools. His strongest areas are AI/ML, full-stack development, data pipelines, and civic-tech applications.';
