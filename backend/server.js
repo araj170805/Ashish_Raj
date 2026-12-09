@@ -20,6 +20,9 @@ app.use(express.json({ limit: '32kb' }));
 const isProduction = process.env.NODE_ENV === 'production';
 if (process.env.SERVE_FRONTEND === 'true' || !isProduction) {
   app.use(express.static(FRONTEND_DIR));
+  app.get('/index', (_req, res) => {
+    res.sendFile(path.join(FRONTEND_DIR, 'index.html'));
+  });
 }
 
 const allowedFrontendOrigins = new Set(

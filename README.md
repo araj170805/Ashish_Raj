@@ -49,4 +49,5 @@ Root Directory blank, and use:
 The build accepts the existing `VITE_FIREBASE_*` variables as well as the
 `FIREBASE_*` names above, and uses Render's `RENDER_EXTERNAL_URL` as the API
 base URL when `PORTFOLIO_API_BASE_URL` is not set. Keep the Gemini key in
-Render's environment; do not put it in the frontend or Git.
+Render's environment; do not put it in the frontend or Git. With
+`SERVE_FRONTEND=true`, the service serves the portfolio at `/` and `/index`.
