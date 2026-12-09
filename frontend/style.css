@@ -37,7 +37,7 @@ body { overflow-x:hidden; cursor:none; font-family:'Inter', sans-serif; }
 body {
   background: var(--bg);
   color: var(--text);
-  transition: background 1.2s var(--ease), color 1.2s var(--ease);
+  transition: background 0.7s ease, color 0.7s ease;
 }
 
 ::selection { background: var(--accent); color:#fff; }
@@ -222,7 +222,7 @@ body {
 .section {
   position:relative; padding:8rem 4%;
   background:var(--bg); color:var(--text);
-  transition:background 1.2s var(--ease), color 1.2s var(--ease);
+  transition:background 0.7s ease, color 0.7s ease;
 }
 .section-header {
   display:flex; align-items:flex-start; gap:2rem; margin-bottom:5rem; position:relative; z-index:2;
@@ -683,21 +683,6 @@ body {
   transition:background 0.3s;
 }
 .sc-dot.active { background:var(--text); }
-
-/* ══════════════════════════════════════════
-   CINEMATIC THEME TRANSITION CIRCLE
-══════════════════════════════════════════ */
-#themeCircle {
-  position:fixed;
-  top:50%;
-  left:50%;
-  width:0;
-  height:0;
-  border-radius:50%;
-  z-index:98000;
-  pointer-events:none;
-  will-change:transform, opacity;
-}
 
 /* ── FORM SUBMIT DISABLED STATE ─────────── */
 .form-submit:disabled {
@@ -1200,4 +1185,8 @@ body {
 @media (max-width:640px) {
   .gh-msg { white-space:normal; }
   .gh-commit:hover { padding-left:1.3rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body, .section { transition-duration: 0.01ms; }
 }

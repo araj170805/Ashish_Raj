@@ -75,75 +75,11 @@ ScrollTrigger.create({
   onLeaveBack: () => nav.classList.remove('solid'),
 });
 
-// ══════════════════════════════════════════════════════
-//  CINEMATIC IRIS-WIPE THEME TRANSITION
-// ══════════════════════════════════════════════════════
-const themeCircle = document.getElementById('themeCircle');
-let themeChanging = false;
-let queuedTheme = null;
-
+// ── SCROLL THEME TRANSITION ────────────────────────────
 function changeTheme(newTheme) {
-  const current = document.documentElement.getAttribute('data-theme');
-  if (current === newTheme && !themeChanging) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (document.documentElement.getAttribute('data-theme') !== newTheme) {
     document.documentElement.setAttribute('data-theme', newTheme);
-    return;
   }
-  if (themeChanging) {
-    queuedTheme = newTheme;
-    return;
-  }
-  themeChanging = true;
-
-  // Iris fill colour matches destination theme bg
-  const fillColor = newTheme === 'dark' ? '#0c0c0b' : '#f4f3ef';
-  const maxSize   = Math.max(window.innerWidth, window.innerHeight) * 2.8;
-
-  // Keep the iris at a fixed size and animate its transform for smooth painting.
-  gsap.set(themeCircle, {
-    background : fillColor,
-    width      : 10,
-    height     : 10,
-    opacity    : 1,
-    scale      : 1,
-    xPercent   : -50,
-    yPercent   : -50,
-  });
-
-  const tl = gsap.timeline({
-    defaults   : { ease: 'power2.inOut' },
-    onComplete : () => {
-      themeChanging = false;
-      const nextTheme = queuedTheme;
-      queuedTheme = null;
-      if (nextTheme && nextTheme !== document.documentElement.getAttribute('data-theme')) {
-        changeTheme(nextTheme);
-      }
-    },
-  });
-
-  // 1 — Iris CLOSES (circle swallows the screen)
-  tl.to(themeCircle, {
-    scale    : maxSize / 10,
-    xPercent : -50,
-    yPercent : -50,
-    duration : 0.78,
-    ease     : 'sine.inOut',
-    onComplete() {
-      // Swap theme while covered
-      document.documentElement.setAttribute('data-theme', newTheme);
-    },
-  })
-  // 2 — Iris OPENS (circle retreats revealing new theme)
-  .to(themeCircle, {
-    scale    : 1,
-    opacity  : 0,
-    xPercent : -50,
-    yPercent : -50,
-    duration : 0.88,
-    ease     : 'sine.inOut',
-    delay    : 0.06,
-  });
 }
 
 // ── SCROLL THEME TRIGGERS ────────────────────────────
@@ -910,7 +846,7 @@ function renderOfficialHTMLGraph(html, totalCount) {
 
 async function renderGitHub() {
   try {
-    const res  = await fetch('/api/github-commits');
+    const res  = await fetch(window.portfolioApiUrl('/api/github-commits'));
     const json = await res.json();
 
     if (!json.success) throw new Error(json.error || 'Failed to load');

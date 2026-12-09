@@ -1,26 +1,57 @@
 /* ═══════════════════════════════════════════════════════
-   server.js — Express server for Ashish Raj's portfolio
+   backend/server.js — Express API for the portfolio
    ─────────────────────────────────────────────────────
-   • Serves the static portfolio site
    • POST /api/chat — secure server-side Gemini proxy
      (the API key NEVER reaches the browser)
-   Run:  npm start   (or  npm run dev  for auto-restart)
+   Run from the repository root: npm start
    ═══════════════════════════════════════════════════════ */
-require('dotenv').config();
-
 const path = require('path');
+require('dotenv').config({ path: path.resolve(__dirname, '.env') });
+require('dotenv').config({ path: path.resolve(__dirname, '..', '.env') });
+
 const express = require('express');
 const knowledge = require('./data/portfolioKnowledge');
 
 const app  = express();
 const PORT = process.env.PORT || 3000;
+const FRONTEND_DIR = path.resolve(__dirname, '..', 'frontend');
 
 app.use(express.json({ limit: '32kb' }));
-app.use(express.static(path.join(__dirname)));
+const isProduction = process.env.NODE_ENV === 'production';
+if (process.env.SERVE_FRONTEND === 'true' || !isProduction) {
+  app.use(express.static(FRONTEND_DIR));
+}
+
+const allowedFrontendOrigins = new Set(
+  (process.env.FRONTEND_ORIGIN || '')
+    .split(',')
+    .map(origin => origin.trim().replace(/\/+$/, ''))
+    .filter(Boolean)
+);
+const localOrigin = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i;
+app.use((req, res, next) => {
+  const origin = req.get('origin');
+  const allowed = origin && (
+    allowedFrontendOrigins.has(origin) ||
+    (!isProduction && localOrigin.test(origin))
+  );
+
+  if (allowed) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Vary', 'Origin');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-Admin-Reindex-Token');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+  }
+
+  if (req.method === 'OPTIONS') return res.sendStatus(origin && !allowed ? 403 : 204);
+  next();
+});
+
+app.get('/api/health', (_req, res) => res.json({ status: 'ok' }));
 
 /* ── CONFIG ─────────────────────────────────────────── */
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
-const FIREBASE_PROJECT_ID = process.env.VITE_FIREBASE_PROJECT_ID;
+const FIREBASE_PROJECT_ID = process.env.FIREBASE_PROJECT_ID || process.env.VITE_FIREBASE_PROJECT_ID;
 const MODELS = [
   process.env.GEMINI_MODEL,
   'gemini-3.8-flash',

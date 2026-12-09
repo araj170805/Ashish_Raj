@@ -125,7 +125,7 @@ async function loadProfile() {
     $('pfProjects').value = profile.projectsShipped ?? '';
     $('pfTechStacks').value = profile.techStacks ?? '';
     $('pfImageUrl').value = profile.imageUrl || '';
-    $('pfImagePreview').src = profile.imageUrl || '../asset/araj.jpeg';
+    $('pfImagePreview').src = profile.imageUrl || '../assets/araj.jpeg';
     profileFile = null;
   } catch (err) {
     console.error(err);
@@ -189,7 +189,7 @@ $('profileForm').addEventListener('submit', async event => {
       imageUrl,
     });
     $('pfImageUrl').value = imageUrl;
-    $('pfImagePreview').src = imageUrl || '../asset/araj.jpeg';
+    $('pfImagePreview').src = imageUrl || '../assets/araj.jpeg';
     profileFile = null;
     toast('Profile saved. Refresh the public portfolio to see changes.');
   } catch (err) {
@@ -733,7 +733,7 @@ $('reindexKnowledgeBtn').addEventListener('click', async () => {
   const token = window.prompt('Enter the admin re-index token configured on the server.');
   if (!token) return;
   try {
-    const res = await withTimeout(fetch('/api/knowledge/reindex', {
+    const res = await withTimeout(fetch(window.portfolioApiUrl('/api/knowledge/reindex'), {
       method: 'POST',
       headers: { 'x-admin-reindex-token': token },
     }).then(r => r.json()), 15000, 'Re-index');

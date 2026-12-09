@@ -156,7 +156,7 @@ class PortfolioChatbot {
     const timeout = setTimeout(() => controller.abort(), 38000);
     let res;
     try {
-      res = await fetch('/api/chat', {
+      res = await fetch(window.portfolioApiUrl('/api/chat'), {
         method : 'POST',
         headers: { 'Content-Type': 'application/json' },
         body   : JSON.stringify({ message, conversationHistory }),

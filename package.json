@@ -2,13 +2,12 @@
   "name": "ashish-raj-portfolio",
   "version": "1.0.0",
   "description": "Ashish Raj — portfolio with AI chatbot",
-  "main": "server.js",
+  "private": true,
+  "workspaces": [
+    "backend"
+  ],
   "scripts": {
-    "start": "node server.js",
-    "dev": "node --watch server.js"
-  },
-  "dependencies": {
-    "dotenv": "^16.4.5",
-    "express": "^4.21.2"
+    "start": "npm --workspace backend start",
+    "dev": "npm --workspace backend run dev"
   }
 }
