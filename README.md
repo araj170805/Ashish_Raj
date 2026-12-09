@@ -35,3 +35,18 @@ choose **New > Blueprint**, connect this repository, and sync the Blueprint.
 
 For local development, the API base URL defaults to an empty string. Keep the
 generated `frontend/config.js` out of Git; it is ignored by `.gitignore`.
+
+### Use an existing Render Web Service
+
+If you are repairing an existing Web Service instead of creating the two
+Blueprint services, connect `araj170805/portfolio_website2` on `main`, leave
+Root Directory blank, and use:
+
+- Build command: `npm install && npm run build --prefix frontend`
+- Start command: `npm start`
+- Environment: `NODE_ENV=production` and `SERVE_FRONTEND=true`
+
+The build accepts the existing `VITE_FIREBASE_*` variables as well as the
+`FIREBASE_*` names above, and uses Render's `RENDER_EXTERNAL_URL` as the API
+base URL when `PORTFOLIO_API_BASE_URL` is not set. Keep the Gemini key in
+Render's environment; do not put it in the frontend or Git.
