@@ -253,7 +253,6 @@ async function callGemini(model, contents) {
       generationConfig: {
         maxOutputTokens: 800,
         temperature: 0.7,
-        thinkingConfig: { thinkingBudget: 0 },   // thinking models eat token budget otherwise
       },
     }),
     signal: AbortSignal.timeout(10000),

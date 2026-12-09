@@ -655,10 +655,6 @@ body {
   transition:transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
 }
 .stack-card:hover .sc-icon { transform:scale(1.15) rotate(-3deg); }
-.sc-level {
-  font-family:'JetBrains Mono',monospace;
-  font-size:0.6rem; color:var(--text-muted); letter-spacing:1px;
-}
 .sc-name {
   font-size:1rem; font-weight:700; letter-spacing:-0.5px;
   color:var(--text); line-height:1;

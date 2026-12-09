@@ -500,10 +500,7 @@ function createTechStackCard(technology) {
   const icon = document.createElement('span');
   icon.className = 'sc-icon';
   icon.textContent = technology.icon || technology.name.slice(0, 3);
-  const proficiency = document.createElement('span');
-  proficiency.className = 'sc-level';
-  proficiency.textContent = `${level}%`;
-  header.append(icon, proficiency);
+  header.append(icon);
 
   const name = document.createElement('div');
   name.className = 'sc-name';
