@@ -153,7 +153,7 @@ class PortfolioChatbot {
     const conversationHistory = this.messages.slice(-10);
 
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 12000);
+    const timeout = setTimeout(() => controller.abort(), 38000);
     let res;
     try {
       res = await fetch('/api/chat', {

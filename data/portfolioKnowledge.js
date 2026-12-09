@@ -52,7 +52,8 @@ Technical skills and proficiency:
 - C++ — 75% (Language)
 - MongoDB — 80% (Database)
 
-Core areas: AI/ML, Full Stack Development, Startups, Problem Solving, Open Source.
+Core areas: AI, machine learning (ML), retrieval-augmented generation (RAG), Full Stack Development,
+Startups, Problem Solving, and Open Source.
 Also experienced with: machine learning model training, scikit-learn, GIS data, REST APIs,
 and generative AI tools.
 `,

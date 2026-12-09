@@ -16,6 +16,21 @@ const loginError  = $('loginError');
 let quill = null;
 let pmFile = null; // pending project image file
 let profileFile = null;
+const STARTER_TECHNOLOGIES = [
+  { name: 'HTML5', category: 'Markup', icon: '</>', level: 95 },
+  { name: 'CSS3', category: 'Styling', icon: '{ }', level: 90 },
+  { name: 'JavaScript', category: 'Language', icon: 'JS', level: 88 },
+  { name: 'React', category: 'Frontend', icon: '⚛', level: 85 },
+  { name: 'Node.js', category: 'Backend', icon: '⬡', level: 82 },
+  { name: 'Express', category: 'Framework', icon: 'Ex', level: 80 },
+  { name: 'FastAPI', category: 'Backend', icon: '⚡', level: 83 },
+  { name: 'Python', category: 'Language', icon: 'Py', level: 90 },
+  { name: 'C++', category: 'Language', icon: 'C++', level: 75 },
+  { name: 'MongoDB', category: 'Database', icon: '🍃', level: 80 },
+  { name: 'AI', category: 'Artificial Intelligence', icon: 'AI', level: 85 },
+  { name: 'Machine Learning', category: 'AI / Machine Learning', icon: 'ML', level: 82 },
+  { name: 'RAG', category: 'Generative AI', icon: 'RAG', level: 80 },
+];
 
 // ── TOAST ────────────────────────────────────────────
 let toastTimer;
@@ -69,6 +84,7 @@ FB.onAuthChange(user => {
     initQuill();
     loadProjects();
     loadProfile();
+    loadTechnologies();
     loadBlogs();
     loadKnowledge();
     loadMessages();
@@ -193,6 +209,160 @@ function parseMetricOverride(value) {
   return Number.isInteger(number) && number >= 0 && number <= 9999 ? number : undefined;
 }
 
+// ══════════════════════════════════════════════════════
+//  TECHNOLOGIES
+// ══════════════════════════════════════════════════════
+async function loadTechnologies() {
+  if (!FB.isReady()) return;
+  const list = $('adminTechList');
+  try {
+    const technologies = await FB.getTechnologies();
+    list.replaceChildren();
+    if (!technologies?.length) {
+      list.innerHTML = '<div class="adm-empty mono">Import the starter skills or add your first technology.</div>';
+      return;
+    }
+    technologies.forEach(item => list.appendChild(technologyRow(item)));
+  } catch (error) {
+    console.error(error);
+    list.innerHTML = '<div class="adm-empty mono">Could not load technologies. Check Firestore rules.</div>';
+    toast('Failed to load tech stack', true);
+  }
+}
+
+function technologyRow(item) {
+  const row = document.createElement('div');
+  row.className = 'adm-list-item';
+  row.innerHTML = `
+    <div class="adm-tech-icon">${esc(item.icon || '✦')}</div>
+    <div class="adm-list-info">
+      <div class="adm-list-title">${esc(item.name)}</div>
+      <div class="adm-list-meta">${esc(item.category)} · ${Number(item.level) || 0}% · order ${Number(item.order) || 0}</div>
+    </div>
+    <div class="adm-list-actions">
+      <button class="adm-btn adm-btn--ghost adm-btn--sm" type="button">Edit</button>
+      <button class="adm-btn adm-btn--danger adm-btn--sm" type="button">Delete</button>
+    </div>`;
+  const [editButton, deleteButton] = row.querySelectorAll('.adm-list-actions button');
+  editButton.addEventListener('click', () => openEditTechnology(item));
+  deleteButton.addEventListener('click', () => confirmAndRun(
+    `Delete "${item.name}" from the tech stack?`,
+    () => FB.deleteTechnology(item.id)
+  ).then(() => {
+    toast('Skill deleted');
+    loadTechnologies();
+  }).catch(error => {
+    if (error.message !== 'cancelled') toast('Delete failed: ' + error.message, true);
+  }));
+  return row;
+}
+
+function resetTechnologyForm() {
+  $('techForm').reset();
+  $('tmId').value = '';
+  $('tmLevel').value = 80;
+  $('tmOrder').value = 0;
+  $('tmTitle').textContent = 'Add Skill';
+  $('tmSaveBtn').textContent = 'Save Skill';
+}
+
+function openEditTechnology(item) {
+  $('tmId').value = item.id;
+  $('tmName').value = item.name || '';
+  $('tmIcon').value = item.icon || '';
+  $('tmCategory').value = item.category || '';
+  $('tmLevel').value = Number(item.level) || 0;
+  $('tmOrder').value = Number(item.order) || 0;
+  $('tmTitle').textContent = 'Edit Skill';
+  $('tmSaveBtn').textContent = 'Update Skill';
+  openModal('techModal');
+}
+
+$('addTechBtn').addEventListener('click', () => {
+  resetTechnologyForm();
+  openModal('techModal');
+});
+
+$('techForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  const name = $('tmName').value.trim();
+  const category = $('tmCategory').value.trim();
+  const level = Number($('tmLevel').value);
+  const order = Number($('tmOrder').value);
+  if (!name || !category) return toast('Technology name and category are required.', true);
+  if (!Number.isInteger(level) || level < 0 || level > 100) {
+    return toast('Proficiency must be a whole number from 0 to 100.', true);
+  }
+  if (!Number.isInteger(order) || order < 0) return toast('Display order must be a non-negative whole number.', true);
+
+  const item = {
+    name,
+    category,
+    icon: $('tmIcon').value.trim(),
+    level,
+    order,
+  };
+  const id = $('tmId').value;
+  const button = $('tmSaveBtn');
+  button.disabled = true;
+  button.textContent = 'Saving…';
+  try {
+    let existing = await FB.getTechnologies() || [];
+    if (!existing.length) {
+      for (let index = 0; index < STARTER_TECHNOLOGIES.length; index++) {
+        await FB.addTechnology({ ...STARTER_TECHNOLOGIES[index], order: index });
+      }
+      existing = await FB.getTechnologies() || [];
+    }
+
+    const duplicate = existing.find(technology =>
+      technology.name.trim().toLowerCase() === name.toLowerCase() && technology.id !== id
+    );
+    if (duplicate && !id) {
+      await FB.updateTechnology(duplicate.id, item);
+    } else if (duplicate) {
+      return toast('A skill with this name already exists.', true);
+    } else if (id) {
+      await FB.updateTechnology(id, item);
+    } else {
+      await FB.addTechnology(item);
+    }
+    toast(id ? 'Skill updated' : duplicate ? 'Starter skill updated' : 'Skill added');
+    closeModal('techModal');
+    loadTechnologies();
+  } catch (error) {
+    console.error(error);
+    toast(error?.code === 'permission-denied'
+      ? 'Publish the technologies Firestore rule from config.js before saving.'
+      : 'Skill save failed: ' + error.message, true);
+  } finally {
+    button.disabled = false;
+  }
+});
+
+$('seedTechBtn').addEventListener('click', async () => {
+  const button = $('seedTechBtn');
+  button.disabled = true;
+  try {
+    const existing = await FB.getTechnologies() || [];
+    const names = new Set(existing.map(item => item.name.trim().toLowerCase()));
+    for (let index = 0; index < STARTER_TECHNOLOGIES.length; index++) {
+      const item = STARTER_TECHNOLOGIES[index];
+      if (names.has(item.name.toLowerCase())) continue;
+      await FB.addTechnology({ ...item, order: index });
+    }
+    toast('Starter skills imported');
+    await loadTechnologies();
+  } catch (error) {
+    console.error(error);
+    toast(error?.code === 'permission-denied'
+      ? 'Publish the technologies Firestore rule from config.js before importing.'
+      : 'Could not import starter skills: ' + error.message, true);
+  } finally {
+    button.disabled = false;
+  }
+});
+
 // ── TABS ─────────────────────────────────────────────
 document.querySelectorAll('.snav-item[data-tab]').forEach(btn => {
   btn.addEventListener('click', () => {
@@ -216,6 +386,7 @@ function closeModal(id) {
   $(id).hidden = true;
   if (id === 'projectModal') resetProjectForm();
   if (id === 'blogModal')    resetBlogForm();
+  if (id === 'techModal')    resetTechnologyForm();
 }
 
 // ══════════════════════════════════════════════════════

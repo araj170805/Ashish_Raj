@@ -58,6 +58,10 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
           Profile
         </button>
+        <button class="snav-item" data-tab="tech" id="navTech">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="M12 18v4"/><path d="m4.93 4.93 2.83 2.83"/><path d="m16.24 16.24 2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="m4.93 19.07 2.83-2.83"/><path d="m16.24 7.76 2.83-2.83"/><circle cx="12" cy="12" r="4"/></svg>
+          Tech Stack
+        </button>
         <button class="snav-item active" data-tab="projects" id="navProjects">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
           Projects
@@ -158,6 +162,23 @@
         </form>
       </section>
 
+      <!-- ── TECH STACK TAB ─────────────────── -->
+      <section class="adm-tab" id="tab-tech">
+        <div class="tab-hdr">
+          <div>
+            <h2 class="tab-title">Tech Stack</h2>
+            <p class="tab-sub mono">Skills managed here appear in the existing public card layout</p>
+          </div>
+          <div class="adm-profile-actions">
+            <button class="adm-btn adm-btn--ghost" id="seedTechBtn">Import current skills + AI / ML / RAG</button>
+            <button class="adm-btn adm-btn--primary" id="addTechBtn">+ Add Skill</button>
+          </div>
+        </div>
+        <div class="adm-list" id="adminTechList">
+          <div class="adm-empty mono">Import the starter skills or add your first technology.</div>
+        </div>
+      </section>
+
       <!-- ── PROJECTS TAB ───────────────────── -->
       <section class="adm-tab active" id="tab-projects">
         <div class="tab-hdr">
@@ -218,6 +239,49 @@
       </section>
 
     </main>
+  </div>
+
+  <!-- ══════════════════════════════════
+       TECHNOLOGY MODAL
+  ══════════════════════════════════ -->
+  <div class="adm-modal" id="techModal" role="dialog" aria-modal="true" aria-labelledby="tmTitle" hidden>
+    <div class="adm-modal-box">
+      <div class="adm-modal-hdr">
+        <h3 class="adm-modal-title" id="tmTitle">Add Skill</h3>
+        <button class="adm-modal-close" data-modal="techModal">✕</button>
+      </div>
+      <form class="adm-modal-form" id="techForm" novalidate>
+        <input type="hidden" id="tmId" />
+        <div class="adm-field-row">
+          <div class="adm-field">
+            <label class="adm-label" for="tmName">Technology *</label>
+            <input class="adm-input" id="tmName" type="text" maxlength="40" placeholder="Machine Learning" required />
+          </div>
+          <div class="adm-field">
+            <label class="adm-label" for="tmIcon">Card icon / abbreviation</label>
+            <input class="adm-input" id="tmIcon" type="text" maxlength="8" placeholder="ML" />
+          </div>
+        </div>
+        <div class="adm-field-row">
+          <div class="adm-field">
+            <label class="adm-label" for="tmCategory">Category *</label>
+            <input class="adm-input" id="tmCategory" type="text" maxlength="40" placeholder="AI / Machine Learning" required />
+          </div>
+          <div class="adm-field" style="max-width:160px">
+            <label class="adm-label" for="tmLevel">Proficiency (0–100)</label>
+            <input class="adm-input" id="tmLevel" type="number" min="0" max="100" value="80" />
+          </div>
+        </div>
+        <div class="adm-field">
+          <label class="adm-label" for="tmOrder">Display order</label>
+          <input class="adm-input" id="tmOrder" type="number" min="0" value="0" />
+        </div>
+        <div class="adm-modal-actions">
+          <button type="button" class="adm-btn adm-btn--ghost" data-modal="techModal">Cancel</button>
+          <button type="submit" class="adm-btn adm-btn--primary" id="tmSaveBtn">Save Skill</button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <!-- ══════════════════════════════════

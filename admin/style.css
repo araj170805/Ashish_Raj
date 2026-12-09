@@ -418,6 +418,7 @@
 .adm-msg-field-val a { color: #d95f0a; }
 
 .adm-profile-form { max-width: 900px; padding: 1.5rem 0; }
+.adm-profile-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
 .adm-profile-photo { display: flex; align-items: center; gap: 1rem; }
 .adm-profile-photo img {
   width: 96px; height: 112px; object-fit: cover; object-position: center top;
@@ -425,6 +426,12 @@
 }
 .adm-profile-photo > div { flex: 1; }
 .adm-help { display: block; margin-top: .5rem; color: rgba(255,255,255,.38); font-size: .65rem; }
+.adm-tech-icon {
+  display: grid; width: 42px; height: 42px; flex: 0 0 42px;
+  place-items: center; border: 1px solid rgba(255,255,255,.12);
+  border-radius: 8px; color: #d95f0a; font-family: 'JetBrains Mono', monospace;
+  font-size: .75rem; font-weight: 600;
+}
 
 /* ── QUILL OVERRIDES ────────────────────────────────────── */
 .ql-toolbar.ql-snow {
@@ -499,5 +506,6 @@
   .sidebar-bottom .snav-item--link span { display: none; }
   .adm-main { padding: 1.5rem; }
   .tab-hdr { flex-direction: column; gap: 0.75rem; }
+  .adm-profile-actions { width: 100%; }
   .adm-profile-form .adm-field-row { flex-direction: column; }
 }

@@ -253,7 +253,7 @@ gsap.fromTo(stackCards,
   }
 );
 
-stackCards.forEach(card => {
+function addStackCardMotion(card) {
   card.addEventListener('mousemove', e => {
     const r  = card.getBoundingClientRect();
     const dx = (e.clientX - r.left - r.width  / 2) / (r.width  / 2);
@@ -263,7 +263,8 @@ stackCards.forEach(card => {
   card.addEventListener('mouseleave', () => {
     gsap.to(card, { rotateY: 0, rotateX: 0, duration: 0.6, ease: 'elastic.out(1,0.5)' });
   });
-});
+}
+stackCards.forEach(addStackCardMotion);
 
 // ── ABOUT ────────────────────────────────────────────
 gsap.fromTo('.about-img-frame', { x: -50, opacity: 0, scale: 0.95 }, {
@@ -484,6 +485,82 @@ async function renderProfile() {
   } catch (error) {
     console.warn('[Profile] render failed:', error);
     refreshAboutMetrics();
+  }
+}
+
+function createTechStackCard(technology) {
+  const level = Math.max(0, Math.min(100, Number(technology.level) || 0));
+  const card = document.createElement('div');
+  card.className = 'stack-card';
+  card.dataset.tech = technology.name;
+  card.dataset.level = String(level);
+
+  const header = document.createElement('div');
+  header.className = 'sc-header';
+  const icon = document.createElement('span');
+  icon.className = 'sc-icon';
+  icon.textContent = technology.icon || technology.name.slice(0, 3);
+  const proficiency = document.createElement('span');
+  proficiency.className = 'sc-level';
+  proficiency.textContent = `${level}%`;
+  header.append(icon, proficiency);
+
+  const name = document.createElement('div');
+  name.className = 'sc-name';
+  name.textContent = technology.name;
+  const category = document.createElement('div');
+  category.className = 'sc-cat';
+  category.textContent = technology.category || 'Technology';
+  const dots = document.createElement('div');
+  dots.className = 'sc-dots';
+  const activeDots = Math.round(level / 20);
+  for (let index = 0; index < 5; index++) {
+    const dot = document.createElement('span');
+    dot.className = `sc-dot${index < activeDots ? ' active' : ''}`;
+    dots.appendChild(dot);
+  }
+  const bar = document.createElement('div');
+  bar.className = 'sc-bar';
+  const fill = document.createElement('div');
+  fill.className = 'sc-fill';
+  bar.appendChild(fill);
+
+  card.append(header, name, category, dots, bar);
+  addStackCardMotion(card);
+  return card;
+}
+
+async function renderTechnologies() {
+  if (!FB.isReady()) return;
+  try {
+    const technologies = await FB.getTechnologies();
+    if (!technologies?.length) return;
+    const grid = document.querySelector('.stack-grid');
+    if (!grid) return;
+    const cards = technologies.map(createTechStackCard);
+    grid.replaceChildren(...cards);
+    gsap.fromTo(cards, { y: 60, opacity: 0, rotateX: 15 }, {
+      y: 0, opacity: 1, rotateX: 0, duration: 0.8, ease: 'power3.out', stagger: 0.06,
+      scrollTrigger: {
+        trigger: grid,
+        start: 'top 78%',
+        toggleActions: 'play none none none',
+      },
+    });
+    ScrollTrigger.create({
+      trigger: grid,
+      start: 'top 78%',
+      once: true,
+      onEnter: () => setTimeout(() => {
+        cards.forEach(card => {
+          const fill = card.querySelector('.sc-fill');
+          if (fill) fill.style.width = `${card.dataset.level}%`;
+        });
+      }, 400),
+    });
+    refreshAboutMetrics();
+  } catch (error) {
+    console.warn('[Tech Stack] dynamic content unavailable:', error);
   }
 }
 
@@ -882,6 +959,7 @@ async function renderGitHub() {
 // ── BOOT ─────────────────────────────────────────────
 renderProjects();
 renderProfile();
+renderTechnologies();
 renderBlogs();
 renderGitHub();
 initChatbot();

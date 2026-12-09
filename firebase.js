@@ -58,6 +58,34 @@ async function deleteProject(id) {
   return _db.collection('projects').doc(id).delete();
 }
 
+// ── TECHNOLOGIES ──────────────────────────────────────
+async function getTechnologies() {
+  if (!_firebaseReady) return null;
+  const snap = await _db.collection('technologies').get();
+  return snap.docs
+    .map(doc => ({ id: doc.id, ...doc.data() }))
+    .sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
+}
+
+async function addTechnology(data) {
+  return _db.collection('technologies').add({
+    ...data,
+    createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+    updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+  });
+}
+
+async function updateTechnology(id, data) {
+  return _db.collection('technologies').doc(id).update({
+    ...data,
+    updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+  });
+}
+
+async function deleteTechnology(id) {
+  return _db.collection('technologies').doc(id).delete();
+}
+
 // ── PUBLIC PROFILE ────────────────────────────────────
 async function getProfile() {
   if (!_firebaseReady) return null;
@@ -195,6 +223,7 @@ const FB = {
   init      : initFirebase,
   isReady,
   getProjects, getAllProjects, addProject, updateProject, deleteProject,
+  getTechnologies, addTechnology, updateTechnology, deleteTechnology,
   getProfile, saveProfile,
   getPublishedBlogs, getAllBlogs, getBlogById, addBlog, updateBlog, deleteBlog,
   getKnowledge, addKnowledge, updateKnowledge, deleteKnowledge,

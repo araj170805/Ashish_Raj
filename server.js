@@ -22,8 +22,9 @@ app.use(express.static(path.join(__dirname)));
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 const FIREBASE_PROJECT_ID = process.env.VITE_FIREBASE_PROJECT_ID;
 const MODELS = [
-  process.env.GEMINI_MODEL,     // e.g. gemini-3.7-flash
-  'gemini-3.5-flash',           // verified fallbacks
+  process.env.GEMINI_MODEL,
+  'gemini-3.8-flash',
+  'gemini-3.6-flash',
   'gemini-3.1-flash-lite',
 ].filter((m, i, a) => m && a.indexOf(m) === i);
 
@@ -68,7 +69,7 @@ async function loadDynamicKnowledge() {
   }
 
   const sections = [];
-  const collectionNames = ['projects', 'knowledge', 'blogs', 'profile'];
+  const collectionNames = ['projects', 'knowledge', 'blogs', 'profile', 'technologies'];
   const collectionResults = await Promise.allSettled(
     collectionNames.map(name => fetchFirestoreCollection(name))
   );
@@ -80,7 +81,7 @@ async function loadDynamicKnowledge() {
     }
     return [name, result.value];
   }));
-  const { projects, knowledge: knowledgeEntries, blogs, profile: profiles } = collections;
+  const { projects, knowledge: knowledgeEntries, blogs, profile: profiles, technologies } = collections;
 
   if (profiles.length) {
     const profile = profiles[0];
@@ -98,6 +99,13 @@ async function loadDynamicKnowledge() {
     sections.push('ADMIN KNOWLEDGE ENTRIES:\n' + knowledgeEntries.map(k =>
       `Question/topic: ${k.question}\nAnswer: ${k.answer}\nKeywords: ${k.keywords}`
     ).join('\n\n'));
+  }
+
+  if (technologies.length) {
+    sections.push('TECH STACK:\n' + technologies
+      .sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0))
+      .map(tech => `${tech.name} — ${tech.category} (${tech.level}% proficiency)`)
+      .join('\n'));
   }
 
   const publishedBlogs = blogs.filter(b => b.published === 'true');
@@ -147,9 +155,6 @@ function createGroundedQuickAnswer(message) {
   }
   if (/projects?.*(built|built|made|created|work)|what (has|does).*build|portfolio projects/.test(query)) {
     return 'Ashish has built 6+ projects. The portfolio highlights MediLocker, an AI/full-stack healthcare platform; WardWise AQI, a GIS and ML civic-tech platform; TraceWatt, a smart-meter anomaly analysis system; CRYONEX, an Antarctic navigation decision-support system; LeoWatch, a space situational awareness console; and CivicFix, an AI-powered civic issue platform.';
-  }
-  if (/technologies|technical skills|skills|tech stack|languages|frameworks/.test(query)) {
-    return 'Ashish works with Python, JavaScript, HTML5, CSS3, React, Node.js, Express, FastAPI, MongoDB, C++, Scikit-learn, and generative AI tools. His strongest areas are AI/ML, full-stack development, data pipelines, and civic-tech applications.';
   }
   if (/contact|email|reach|hire|collaborate/.test(query)) {
     return 'You can contact Ashish at araj170805@gmail.com. His public profiles are GitHub (github.com/araj170805) and LinkedIn (linkedin.com/in/ashish1705/). You can also use the contact form on this portfolio.';
@@ -251,7 +256,7 @@ async function callGemini(model, contents) {
         thinkingConfig: { thinkingBudget: 0 },   // thinking models eat token budget otherwise
       },
     }),
-    signal: AbortSignal.timeout(16000),
+    signal: AbortSignal.timeout(10000),
   });
 
   if (!res.ok) {
@@ -326,18 +331,26 @@ app.post('/api/chat', async (req, res) => {
         break;
       } catch (e) {
         lastErr = e;
-        if (!e.isBusy) break;                    // real error — don't try other models
-        await new Promise(r => setTimeout(r, 600));
+        const canTryNextModel = e.isBusy || e.status === 404 ||
+          e.name === 'AbortError' || e.name === 'TimeoutError';
+        if (!canTryNextModel) break;
+        if (e.isBusy) await new Promise(r => setTimeout(r, 600));
       }
     }
 
     if (!answer) {
       const busy = lastErr?.isBusy;
+      const timedOut = lastErr?.name === 'AbortError' || lastErr?.name === 'TimeoutError';
+      const accessDenied = lastErr?.status === 401 || lastErr?.status === 403;
       console.error('[/api/chat]', lastErr?.message || 'no answer');
-      return res.status(busy ? 503 : 500).json({
+      return res.status(busy ? 503 : timedOut ? 504 : 500).json({
         success: false,
         error: busy
           ? 'The AI service is busy right now — please try again in a moment.'
+          : timedOut
+            ? 'The AI service timed out. Please try again in a moment.'
+            : accessDenied
+              ? 'The AI service rejected its credentials. Check the Gemini API key and API access.'
           : 'Something went wrong while generating a response.',
       });
     }
