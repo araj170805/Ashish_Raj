@@ -14,21 +14,24 @@ The project is split into two deployable parts:
 
 The backend serves `frontend/` locally. In production it runs as an API only when `NODE_ENV=production`.
 
-## Deploy separately
+## Deploy separately on Render
+
+The root `render.yaml` defines a Render Blueprint with two services. In Render,
+choose **New > Blueprint**, connect this repository, and sync the Blueprint.
 
 ### Backend
 
-- Set the deployment root to `backend/`.
-- Install command: `npm install`
-- Start command: `npm start`
-- Add the environment variables from `backend/.env.example` in the hosting dashboard.
-- Set `FRONTEND_ORIGIN` to the exact deployed frontend origin.
+- Render uses `backend/`, runs `npm install`, and starts with `npm start`.
+- Enter `GEMINI_API_KEY`, `FIREBASE_PROJECT_ID`, your `GITHUB_USERNAME`, and the exact frontend origin when prompted.
+- The API health check is available at `/api/health`.
 
 ### Frontend
 
-- Deploy `frontend/` as a static site.
-- Copy `frontend/config.example.js` to `frontend/config.js` and set the Firebase web app config before deployment.
-- Set `window.PORTFOLIO_API_BASE_URL` in `frontend/api-config.js` to the backend's public origin (no trailing slash).
+- Render deploys `frontend/` as a static site; it does not run `yarn start`.
+- Enter the Firebase web app values from Firebase Project settings when prompted.
+- The Blueprint sets the API URL from the backend service automatically and generates `config.js` during the frontend build.
+- If Render assigns a different frontend URL than the one entered for `FRONTEND_ORIGIN`, update that backend variable to the exact static-site URL and redeploy the API.
 - Publish the Firebase Firestore rules required by the admin features.
 
-The frontend API base URL defaults to an empty string for same-origin/local development.
+For local development, the API base URL defaults to an empty string. Keep the
+generated `frontend/config.js` out of Git; it is ignored by `.gitignore`.
