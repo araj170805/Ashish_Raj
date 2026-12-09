@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Ashish Raj Portfolio</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <!-- Quill rich text editor -->
+  <link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="admin-body">
+
+  <!-- ══════════════════════════════════
+       LOGIN SCREEN
+  ══════════════════════════════════ -->
+  <div class="login-screen" id="loginScreen">
+    <div class="login-card">
+      <div class="login-logo">A<span class="login-dot">R</span><span class="acc-dot">.</span></div>
+      <h1 class="login-title">Admin Panel</h1>
+      <p class="login-sub mono">Portfolio Management System</p>
+      <form class="login-form" id="loginForm" novalidate>
+        <div class="adm-field">
+          <label class="adm-label mono" for="adminEmail">Email</label>
+          <input class="adm-input" type="email" id="adminEmail" placeholder="you@example.com" required />
+        </div>
+        <div class="adm-field">
+          <label class="adm-label mono" for="adminPassword">Password</label>
+          <input class="adm-input" type="password" id="adminPassword" placeholder="••••••••" required />
+        </div>
+        <button class="adm-btn adm-btn--primary adm-btn--full" type="submit" id="loginBtn">
+          <span class="btn-label">Sign In</span>
+          <span class="btn-arrow">→</span>
+        </button>
+        <button type="button" class="adm-btn adm-btn--ghost adm-btn--full" id="resetPasswordBtn" style="margin-top:.65rem">Reset password</button>
+        <div class="login-error" id="loginError"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       DASHBOARD
+  ══════════════════════════════════ -->
+  <div class="dashboard" id="dashboard" hidden style="display:none">
+
+    <!-- Sidebar -->
+    <aside class="adm-sidebar" id="admSidebar">
+      <div class="sidebar-top">
+        <div class="sidebar-logo">A<span>R</span><span class="acc-dot">.</span></div>
+        <div class="sidebar-user mono" id="sidebarUser">admin</div>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="snav-item" data-tab="profile" id="navProfile">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+          Profile
+        </button>
+        <button class="snav-item active" data-tab="projects" id="navProjects">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Projects
+        </button>
+        <button class="snav-item" data-tab="blog" id="navBlog">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          Blog
+        </button>
+        <button class="snav-item" data-tab="knowledge" id="navKnowledge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          Knowledge Base
+        </button>
+        <button class="snav-item" data-tab="messages" id="navMessages">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Messages
+          <span class="snav-badge" id="msgBadge" hidden>0</span>
+        </button>
+      </nav>
+      <div class="sidebar-bottom">
+        <a href="../index.html" target="_blank" class="snav-item snav-item--link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          View Portfolio
+        </a>
+        <button class="snav-item snav-item--logout" id="logoutBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="adm-main">
+
+      <!-- ── PROFILE TAB ───────────────────── -->
+      <section class="adm-tab" id="tab-profile">
+        <div class="tab-hdr">
+          <div>
+            <h2 class="tab-title">Public Profile</h2>
+            <p class="tab-sub mono">Edit your About section and portfolio metrics</p>
+            <p class="adm-help mono">Profile changes require the Firestore profile rule shown in config.js to be published.</p>
+          </div>
+        </div>
+        <form class="adm-modal-form adm-profile-form" id="profileForm">
+          <div class="adm-field-row">
+            <div class="adm-field">
+              <label class="adm-label" for="pfName">Display name</label>
+              <input class="adm-input" id="pfName" type="text" maxlength="80" />
+            </div>
+            <div class="adm-field">
+              <label class="adm-label" for="pfHeadline">Professional headline</label>
+              <input class="adm-input" id="pfHeadline" type="text" maxlength="120" />
+            </div>
+          </div>
+          <div class="adm-field">
+            <label class="adm-label" for="pfIntro">Introduction</label>
+            <textarea class="adm-input adm-textarea" id="pfIntro" rows="2" maxlength="400"></textarea>
+          </div>
+          <div class="adm-field">
+            <label class="adm-label" for="pfAbout">About paragraph</label>
+            <textarea class="adm-input adm-textarea" id="pfAbout" rows="3" maxlength="800"></textarea>
+          </div>
+          <div class="adm-field">
+            <label class="adm-label" for="pfCurrent">Current focus</label>
+            <textarea class="adm-input adm-textarea" id="pfCurrent" rows="2" maxlength="400"></textarea>
+          </div>
+          <div class="adm-field">
+            <label class="adm-label" for="pfVision">Vision</label>
+            <textarea class="adm-input adm-textarea" id="pfVision" rows="2" maxlength="400"></textarea>
+          </div>
+          <div class="adm-field">
+            <label class="adm-label">Profile photo</label>
+            <div class="adm-profile-photo">
+              <img id="pfImagePreview" src="../asset/araj.jpeg" alt="Profile photo preview" />
+              <div>
+                <input class="adm-input" id="pfImage" type="file" accept="image/jpeg,image/png,image/webp" />
+                <span class="adm-help mono">JPEG, PNG or WebP; up to 5 MB. Compressed before saving.</span>
+              </div>
+            </div>
+          </div>
+          <div class="adm-field-row">
+            <div class="adm-field">
+              <label class="adm-label" for="pfCodingSince">Coding since (year)</label>
+              <input class="adm-input" id="pfCodingSince" type="number" min="1980" max="2100" />
+            </div>
+            <div class="adm-field">
+              <label class="adm-label" for="pfProjects">Projects shipped (optional override)</label>
+              <input class="adm-input" id="pfProjects" type="number" min="0" max="9999" placeholder="Auto-count published projects" />
+            </div>
+            <div class="adm-field">
+              <label class="adm-label" for="pfTechStacks">Tech stacks (optional override)</label>
+              <input class="adm-input" id="pfTechStacks" type="number" min="0" max="9999" placeholder="Auto-count stack cards" />
+            </div>
+          </div>
+          <input type="hidden" id="pfImageUrl" />
+          <div class="adm-modal-actions">
+            <button type="submit" class="adm-btn adm-btn--primary" id="pfSaveBtn">Save Profile</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ── PROJECTS TAB ───────────────────── -->
+      <section class="adm-tab active" id="tab-projects">
+        <div class="tab-hdr">
+          <div>
+            <h2 class="tab-title">Projects</h2>
+            <p class="tab-sub mono">Manage your portfolio works</p>
+          </div>
+          <button class="adm-btn adm-btn--primary" id="addProjectBtn">+ Add Project</button>
+        </div>
+        <div class="adm-grid" id="adminProjectsList">
+          <div class="adm-empty mono" id="projectsEmpty">No projects yet. Add your first one!</div>
+        </div>
+      </section>
+
+      <!-- ── BLOG TAB ──────────────────────── -->
+      <section class="adm-tab" id="tab-blog">
+        <div class="tab-hdr">
+          <div>
+            <h2 class="tab-title">Blog Posts</h2>
+            <p class="tab-sub mono">Write and manage articles</p>
+          </div>
+          <button class="adm-btn adm-btn--primary" id="addBlogBtn">+ New Post</button>
+        </div>
+        <div class="adm-list" id="adminBlogList">
+          <div class="adm-empty mono" id="blogEmpty">No posts yet. Write your first article!</div>
+        </div>
+      </section>
+
+      <!-- ── KNOWLEDGE TAB ─────────────────── -->
+      <section class="adm-tab" id="tab-knowledge">
+        <div class="tab-hdr">
+          <div>
+            <h2 class="tab-title">Knowledge Base</h2>
+            <p class="tab-sub mono">Train the AI chatbot about you</p>
+          </div>
+          <div style="display:flex;gap:.5rem">
+            <button class="adm-btn adm-btn--ghost" id="reindexKnowledgeBtn">Re-index</button>
+            <button class="adm-btn adm-btn--primary" id="addKnowledgeBtn">+ Add Entry</button>
+          </div>
+        </div>
+        <div class="adm-list" id="adminKnowledgeList">
+          <div class="adm-empty mono" id="knowledgeEmpty">No entries yet. Add Q&A pairs for the chatbot!</div>
+        </div>
+      </section>
+
+      <!-- ── MESSAGES TAB ──────────────────── -->
+      <section class="adm-tab" id="tab-messages">
+        <div class="tab-hdr">
+          <div>
+            <h2 class="tab-title">Messages</h2>
+            <p class="tab-sub mono">Contact form submissions</p>
+          </div>
+          <button class="adm-btn adm-btn--ghost" id="refreshMsgsBtn">↺ Refresh</button>
+        </div>
+        <div class="adm-list" id="adminMessagesList">
+          <div class="adm-empty mono" id="messagesEmpty">No messages yet.</div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ══════════════════════════════════
+       PROJECT MODAL
+  ══════════════════════════════════ -->
+  <div class="adm-modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle" hidden>
+    <div class="adm-modal-box">
+      <div class="adm-modal-hdr">
+        <h3 class="adm-modal-title" id="pmTitle">Add Project</h3>
+        <button class="adm-modal-close" data-modal="projectModal">✕</button>
+      </div>
+      <form class="adm-modal-form" id="projectForm" novalidate>
+        <input type="hidden" id="pmId" />
+        <div class="adm-field-row">
+          <div class="adm-field">
+            <label class="adm-label" for="pmTitle2">Title *</label>
+            <input class="adm-input" id="pmTitle2" type="text" placeholder="Project name" required />
+          </div>
+          <div class="adm-field" style="max-width:120px">
+            <label class="adm-label" for="pmYear">Year *</label>
+            <input class="adm-input" id="pmYear" type="number" placeholder="2026" min="2020" max="2030" required />
+          </div>
+        </div>
+        <div class="adm-field">
+          <label class="adm-label" for="pmDesc">Description *</label>
+          <textarea class="adm-input adm-textarea" id="pmDesc" placeholder="What does this project do?" rows="3" required></textarea>
+        </div>
+        <div class="adm-field-row">
+          <div class="adm-field">
+            <label class="adm-label" for="pmGithub">GitHub URL</label>
+            <input class="adm-input" id="pmGithub" type="url" placeholder="https://github.com/..." />
+          </div>
+          <div class="adm-field">
+            <label class="adm-label" for="pmLive">Live URL</label>
+            <input class="adm-input" id="pmLive" type="url" placeholder="https://..." />
+          </div>
+        </div>
+        <div class="adm-field">
+          <label class="adm-label" for="pmTags">Tags (comma-separated)</label>
+          <input class="adm-input" id="pmTags" type="text" placeholder="Python, React, FastAPI" />
+        </div>
+        <div class="adm-field">
+          <label class="adm-label" for="pmType">Type</label>
+          <input class="adm-input" id="pmType" type="text" placeholder="AI · Full Stack" />
+        </div>
+        <div class="adm-field">
+          <label class="adm-label" for="pmOrder">Display Order</label>
+          <input class="adm-input" id="pmOrder" type="number" value="0" min="0" />
+        </div>
+        <div class="adm-field adm-toggle-row">
+          <label class="adm-label" for="pmPublished">Published</label>
+          <label class="adm-toggle">
+            <input type="checkbox" id="pmPublished" checked />
+            <span class="adm-toggle-track"></span>
+          </label>
+        </div>
+        <div class="adm-field">
+          <label class="adm-label">Project Image</label>
+          <div class="adm-upload-zone" id="pmImgZone">
+            <input type="file" id="pmImg" accept="image/*" class="adm-file-input" />
+            <div class="adm-upload-text">
+              <span class="adm-upload-icon">📁</span>
+              <span>Click to upload or drag image here</span>
+              <span class="mono" style="font-size:.7rem;opacity:.5">PNG, JPG, WebP — auto-compressed &amp; hosted free</span>
+            </div>
+            <img class="adm-img-preview" id="pmImgPreview" alt="preview" hidden />
+          </div>
+          <input type="hidden" id="pmImgUrl" />
+        </div>
+        <div class="adm-modal-actions">
+          <button type="button" class="adm-btn adm-btn--ghost" data-modal="projectModal">Cancel</button>
+          <button type="submit" class="adm-btn adm-btn--primary" id="pmSaveBtn">
+            <span id="pmBtnLabel">Save Project</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       BLOG MODAL
+  ══════════════════════════════════ -->
+  <div class="adm-modal adm-modal--wide" id="blogModal" role="dialog" aria-modal="true" hidden>
+    <div class="adm-modal-box">
+      <div class="adm-modal-hdr">
+        <h3 class="adm-modal-title" id="bmTitle">New Blog Post</h3>
+        <button class="adm-modal-close" data-modal="blogModal">✕</button>
+      </div>
+      <form class="adm-modal-form" id="blogForm" novalidate>
+        <input type="hidden" id="bmId" />
+        <div class="adm-field">
+          <label class="adm-label" for="bmPostTitle">Post Title *</label>
+          <input class="adm-input" id="bmPostTitle" type="text" placeholder="My article title…" required />
+        </div>
+        <div class="adm-field">
+          <label class="adm-label" for="bmExcerpt">Excerpt (short summary)</label>
+          <textarea class="adm-input adm-textarea" id="bmExcerpt" rows="2" placeholder="A short description shown on the blog listing…"></textarea>
+        </div>
+        <div class="adm-field">
+          <label class="adm-label">Cover Image</label>
+          <div class="adm-upload-zone" id="bmCoverZone">
+            <input type="file" id="bmCover" accept="image/*" class="adm-file-input" />
+            <div class="adm-upload-text">
+              <span class="adm-upload-icon">🖼</span>
+              <span>Upload cover image (or drag &amp; drop)</span>
+            </div>
+            <img class="adm-img-preview" id="bmCoverPreview" alt="cover preview" hidden />
+          </div>
+          <input type="hidden" id="bmCoverUrl" />
+        </div>
+        <div class="adm-field">
+          <label class="adm-label">Content *</label>
+          <div id="bmEditor" style="height:280px; background:#111; border-radius:8px;"></div>
+        </div>
+        <div class="adm-field adm-toggle-row">
+          <label class="adm-label" for="bmPublished">Publish immediately</label>
+          <label class="adm-toggle">
+            <input type="checkbox" id="bmPublished" />
+            <span class="adm-toggle-track"></span>
+          </label>
+        </div>
+        <div class="adm-modal-actions">
+          <button type="button" class="adm-btn adm-btn--ghost" data-modal="blogModal">Cancel</button>
+          <button type="submit" class="adm-btn adm-btn--primary" id="bmSaveBtn">
+            <span id="bmBtnLabel">Save Post</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       KNOWLEDGE MODAL
+  ══════════════════════════════════ -->
+  <div class="adm-modal" id="knowledgeModal" role="dialog" aria-modal="true" hidden>
+    <div class="adm-modal-box">
+      <div class="adm-modal-hdr">
+        <h3 class="adm-modal-title">Knowledge Entry</h3>
+        <button class="adm-modal-close" data-modal="knowledgeModal">✕</button>
+      </div>
+      <form class="adm-modal-form" id="knowledgeForm" novalidate>
+        <input type="hidden" id="kmId" />
+        <div class="adm-field">
+          <label class="adm-label" for="kmQuestion">Question / Topic *</label>
+          <input class="adm-input" id="kmQuestion" type="text" placeholder="What are your skills?" required />
+        </div>
+        <div class="adm-field">
+          <label class="adm-label" for="kmAnswer">Answer *</label>
+          <textarea class="adm-input adm-textarea" id="kmAnswer" rows="4"
+            placeholder="I specialize in Python, React, FastAPI, and machine learning…" required></textarea>
+        </div>
+        <div class="adm-field">
+          <label class="adm-label" for="kmKeywords">Keywords (comma-separated, for better matching)</label>
+          <input class="adm-input" id="kmKeywords" type="text" placeholder="skills, tech stack, languages" />
+        </div>
+        <div class="adm-modal-actions">
+          <button type="button" class="adm-btn adm-btn--ghost" data-modal="knowledgeModal">Cancel</button>
+          <button type="submit" class="adm-btn adm-btn--primary">Save Entry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       MESSAGE MODAL
+  ══════════════════════════════════ -->
+  <div class="adm-modal" id="messageModal" role="dialog" aria-modal="true" hidden>
+    <div class="adm-modal-box">
+      <div class="adm-modal-hdr">
+        <h3 class="adm-modal-title">Message</h3>
+        <button class="adm-modal-close" data-modal="messageModal">✕</button>
+      </div>
+      <div id="msgModalBody" class="adm-msg-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="adm-toast" id="admToast"></div>
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-storage-compat.js"></script>
+  <!-- Quill -->
+  <script src="https://cdn.quilljs.com/1.3.7/quill.min.js"></script>
+  <!-- Config & Firebase helpers (from root) -->
+  <script src="../config.js"></script>
+  <script src="../firebase.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

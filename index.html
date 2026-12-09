@@ -105,6 +105,8 @@
     </div>
     <ul class="nav-links">
       <li><a href="#works" class="nav-link">Works</a></li>
+      <li><a href="#blog" class="nav-link">Blog</a></li>
+      <li><a href="#github" class="nav-link">Activity</a></li>
       <li><a href="#stack" class="nav-link">Stack</a></li>
       <li><a href="#about" class="nav-link">About</a></li>
       <li><a href="#contact" class="nav-link">Contact</a></li>
@@ -214,8 +216,7 @@
 
       <article class="work-card">
         <div class="work-card-thumb">
-          <img src="asset/Dic.png" alt="WardWise AQI Platform" class="thumb-img" />
-          <div class="thumb-visual thumb-3"></div>
+          <img src="asset/Dic.png" alt="Dictionary Project" class="thumb-img" />
           <div class="work-card-overlay"><span class="overlay-cta">View Project ↗</span></div>
         </div>
         <div class="work-card-info">
@@ -232,10 +233,88 @@
   </section>
 
 
-  <section class="section stack-section" id="stack" data-section="dark">
+  <section class="section blog-section" id="blog" data-section="dark">
     <div class="section-grid-overlay"></div>
     <div class="section-header">
       <div class="section-num mono">02</div>
+      <div class="section-heading-wrap">
+        <h2 class="section-heading">
+          <span class="heading-bg-text">Blog</span>
+          <span class="heading-fg-text">Writing</span>
+        </h2>
+        <p class="section-subtext">Thoughts, notes &amp; build logs</p>
+      </div>
+    </div>
+
+    <div class="works-grid" id="blogGrid">
+      <div class="adm-empty mono" id="blogEmptyState"
+        style="grid-column:1/-1;border:1px dashed var(--border);border-radius:12px;padding:2.5rem;text-align:center;font-family:var(--mono);font-size:.78rem;letter-spacing:1.5px;color:var(--text-muted);">
+        No posts yet — check back soon.
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section github-section" id="github" data-section="dark">
+    <div class="section-grid-overlay"></div>
+    <div class="section-header">
+      <div class="section-num mono">03</div>
+      <div class="section-heading-wrap">
+        <h2 class="section-heading">
+          <span class="heading-bg-text">GitHub</span>
+          <span class="heading-fg-text">Code Activity</span>
+        </h2>
+        <p class="section-subtext gh-live-label"><span class="live-dot" aria-hidden="true"></span> Live from GitHub —
+          a glimpse of what I've been building recently.</p>
+      </div>
+    </div>
+
+    <div class="gh-wrap">
+      <!-- Calendar Header matching Image 2 -->
+      <div class="gh-cal-header">
+        <h3 class="gh-cal-title"><span id="ghTotalCount">--</span> contributions in the last year</h3>
+        <div class="gh-cal-controls">
+          <span class="gh-cal-setting">Contribution settings ▾</span>
+          <button class="gh-year-btn active" data-year="2026">2026</button>
+          <button class="gh-year-btn" data-year="2025">2025</button>
+        </div>
+      </div>
+
+      <!-- Contribution Heatmap Card Box (Image 2) -->
+      <div class="gh-graph-card" id="ghGraphCard">
+        <div class="gh-graph-scroll">
+          <div class="gh-graph-inner" id="ghGraphInner">
+            <div class="gh-skeleton" style="padding:2rem;"><span class="gh-sk-line gh-sk-line--1" style="width:100%;height:100px;"></span></div>
+          </div>
+        </div>
+        <div class="gh-graph-footer">
+          <a href="https://docs.github.com/articles/why-are-my-contributions-not-showing-up-on-my-profile" target="_blank" rel="noopener" class="gh-count-info">Learn how we count contributions</a>
+          <div class="gh-legend">
+            <span>Less</span>
+            <span class="gh-legend-square level-0"></span>
+            <span class="gh-legend-square level-1"></span>
+            <span class="gh-legend-square level-2"></span>
+            <span class="gh-legend-square level-3"></span>
+            <span class="gh-legend-square level-4"></span>
+            <span>More</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="gh-footer">
+        <div class="gh-profile mono" id="ghProfile"></div>
+        <a class="gh-view-all" id="ghViewAll" href="https://github.com/araj170805" target="_blank" rel="noopener">View
+          GitHub <span class="arrow">↗</span></a>
+      </div>
+      <div class="gh-repos" id="ghRepos" aria-label="Latest public repositories"></div>
+    </div>
+  </section>
+
+
+  <section class="section stack-section" id="stack" data-section="dark">
+    <div class="section-grid-overlay"></div>
+    <div class="section-header">
+      <div class="section-num mono">04</div>
       <div class="section-heading-wrap">
         <h2 class="section-heading">
           <span class="heading-bg-text">Stack</span>
@@ -353,7 +432,7 @@
   <section class="section about-section" id="about" data-section="light">
     <div class="section-grid-overlay"></div>
     <div class="section-header">
-      <div class="section-num mono">03</div>
+      <div class="section-num mono">05</div>
       <div class="section-heading-wrap">
         <h2 class="section-heading">
           <span class="heading-bg-text">About</span>
@@ -364,8 +443,8 @@
     <div class="about-grid">
       <div class="about-image-col">
         <div class="about-img-frame">
-          <img src="asset/araj.jpeg" alt="Ashish Raj" class="about-real-img" />
-          <div class="about-img-caption mono">Ashish Raj — 2026</div>
+          <img src="asset/araj.jpeg" alt="Ashish Raj" class="about-real-img" id="aboutProfileImage" />
+          <div class="about-img-caption mono" id="aboutImageCaption">Ashish Raj — 2026</div>
         </div>
         <div class="about-skills-mini">
           <span>AI / ML</span><span>Full Stack</span><span>Startups</span><span>Problem Solving</span><span>Open
@@ -373,23 +452,19 @@
         </div>
       </div>
       <div class="about-text-col">
-        <p class="about-intro">I'm a <em>creative technologist</em> who builds at the intersection of artificial
-          intelligence, software engineering, and entrepreneurship.</p>
-        <p class="about-body">From training ML models to shipping full-stack web apps, I approach every problem with
-          curiosity and craft. I believe the best technology is invisible — it just works, beautifully.</p>
-        <p class="about-body">Currently exploring the frontiers of generative AI, building tools that empower people,
-          and looking for my next big challenge.</p>
+        <p class="about-intro">I'm a <em id="aboutHeadline">creative technologist</em> <span id="aboutIntro">who builds at the intersection of artificial intelligence, software engineering, and entrepreneurship.</span></p>
+        <p class="about-body" id="aboutBody">From training ML models to shipping full-stack web apps, I approach every problem with curiosity and craft. I believe the best technology is invisible — it just works, beautifully.</p>
+        <p class="about-body" id="aboutCurrentFocus">Currently exploring the frontiers of generative AI, building tools that empower people, and looking for my next big challenge.</p>
         <div class="about-vision">
           <div class="about-vision-label mono">Vision</div>
-          <p>To build AI-powered products that solve real problems at scale, and inspire the next generation of
-            builders.</p>
+          <p id="aboutVision">To build AI-powered products that solve real problems at scale, and inspire the next generation of builders.</p>
         </div>
         <div class="about-numbers">
-          <div class="about-num-item"><span class="about-num-val" data-target="5">0</span><span>+</span><span
+          <div class="about-num-item"><span class="about-num-val" data-target="5" id="aboutProjectCount">0</span><span>+</span><span
               class="about-num-label">Projects Shipped</span></div>
-          <div class="about-num-item"><span class="about-num-val" data-target="3">0</span><span>+</span><span
+          <div class="about-num-item"><span class="about-num-val" data-target="3" id="aboutYearsCoding">0</span><span>+</span><span
               class="about-num-label">Years Coding</span></div>
-          <div class="about-num-item"><span class="about-num-val" data-target="8">0</span><span>+</span><span
+          <div class="about-num-item"><span class="about-num-val" data-target="8" id="aboutTechStacks">0</span><span>+</span><span
               class="about-num-label">Tech Stacks</span></div>
         </div>
       </div>
@@ -412,7 +487,7 @@
   <section class="section contact-section" id="contact" data-section="light">
     <div class="section-grid-overlay"></div>
     <div class="section-header">
-      <div class="section-num mono">04</div>
+      <div class="section-num mono">06</div>
       <div class="section-heading-wrap">
         <h2 class="section-heading">
           <span class="heading-bg-text">Hello</span>
@@ -465,9 +540,30 @@
     <div class="footer-center mono">Designed &amp; built by Ashish Raj · 2026</div>
   </footer>
 
+
+  <div class="article-overlay" id="articleOverlay" aria-hidden="true">
+    <div class="article-backdrop" id="articleBackdrop"></div>
+    <article class="article-panel">
+      <button class="article-close" id="articleClose" aria-label="Close article">✕</button>
+      <header class="article-header">
+        <p class="article-meta mono" id="articleMeta"></p>
+        <h1 class="article-title" id="articleTitle"></h1>
+      </header>
+      <img class="article-cover" id="articleCover" alt="" hidden />
+      <div class="article-content" id="articleContent"></div>
+    </article>
+  </div>
+
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-storage-compat.js"></script>
+  <script src="config.js"></script>
+  <script src="firebase.js"></script>
+  <script src="chatbot.js"></script>
   <script src="script.js"></script>
 </body>
 
